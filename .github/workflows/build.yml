@@ -22,9 +22,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-
-      - name: Gradle önbelleğini hazırla
-        uses: actions/gradle@v4
+          cache: "gradle"
 
       - name: Modu derle (.jar)
         working-directory: realmcraft-core
