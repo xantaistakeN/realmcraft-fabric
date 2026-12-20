@@ -1,1 +1,40 @@
 
+name: Build RealmCraft JAR
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "realmcraft-core/**"
+      - ".github/workflows/build.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Java 21 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Gradle önbelleğini hazırla
+        uses: actions/gradle@v4
+
+      - name: Modu derle (.jar)
+        working-directory: realmcraft-core
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Derlenen .jar dosyasını paketle (Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: realmcraft-core-jar
+          path: realmcraft-core/build/libs/*.jar
+          if-no-files-found: error
